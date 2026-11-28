@@ -2,11 +2,9 @@
 
 const loadPostBtn = document.querySelector('#load-post-btn');
 const userInput = document.querySelector('#user-input');
-const result = document.querySelector('#result');
+const heading = document.querySelector('#heading');
 const loadButton = document.querySelector('#load-button');
 const ul = document.querySelector('#ul');
-// const userId = document.querySelector('#user-input');
-// const userId = Number(userInput.value);
 
 async function getPosts(userId) {
   // result.textContent = 'Loading posts...';
@@ -33,28 +31,26 @@ async function getPosts(userId) {
   return matchingPosts;
 }
 
-// Caller function :
-
 async function showPosts() {
   try {
     const userId = Number(userInput.value);
     const matchingPosts = await getPosts(userId);
-    const heading = document.createElement('h2');
+    userInput.value = '';
     heading.textContent = 'Requested Post Results';
-    result.appendChild(heading);
-
+    // Map through posts and return only Title and body
     const postsItems = matchingPosts.map((post) => {
       return { id: post.id, title: post.title, body: post.body };
     });
+
+    // Map through each post object, create list and append both title and paragraph (body) to it.
+    // Append list to ul and return to html for display
     postsItems.map((item) => {
       const li = document.createElement('li');
       li.classList.add('list-item');
       const postTitle = document.createElement('h3');
       postTitle.textContent = item.title;
-
       const postBody = document.createElement('p');
       postBody.textContent = item.body;
-
       li.appendChild(postTitle);
       li.appendChild(postBody);
       ul.appendChild(li);
@@ -66,6 +62,3 @@ async function showPosts() {
 }
 
 loadPostBtn.addEventListener('click', showPosts);
-
-// getPosts(userId);
-// showPosts(5);
