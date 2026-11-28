@@ -1,17 +1,16 @@
 // Week 9 Part A - Complete API Project
 
-const loadPosts = document.querySelector('#load-posts');
+const loadPostBtn = document.querySelector('#load-post-btn');
 const userInput = document.querySelector('#user-input');
 const result = document.querySelector('#result');
 const loadButton = document.querySelector('#load-button');
+const ul = document.querySelector('#ul');
+// const userId = document.querySelector('#user-input');
+// const userId = Number(userInput.value);
 
-const userId = Number(userInput.value);
-console.log(userId);
 async function getPosts(userId) {
   // result.textContent = 'Loading posts...';
-  console.log(userId);
   const response = await fetch('https://jsonplaceholder.typicode.com/posts');
-
   if (!response.ok) {
     throw new Error(`Response failed: ${response.status}`);
   }
@@ -29,27 +28,44 @@ async function getPosts(userId) {
       body: item.body,
     };
   });
-  console.log(userId);
-  console.log(matchingPosts);
-  // return matchingPosts;
+  // console.log(userId);
+  // console.log(matchingPosts);
+  return matchingPosts;
 }
 
 // Caller function :
 
 async function showPosts() {
-  // console.log(typeof Number(userValue));
-  // console.log(typeof getPosts(userValue));
-
   try {
-    const userSelection = await getPosts(userId);
-    // console.log(getPosts(userValue));
-    // console.log(userSelection);
+    const userId = Number(userInput.value);
+    const matchingPosts = await getPosts(userId);
+    const heading = document.createElement('h2');
+    heading.textContent = 'Requested Post Results';
+    result.appendChild(heading);
+
+    const postsItems = matchingPosts.map((post) => {
+      return { id: post.id, title: post.title, body: post.body };
+    });
+    postsItems.map((item) => {
+      const li = document.createElement('li');
+      li.classList.add('list-item');
+      const postTitle = document.createElement('h3');
+      postTitle.textContent = item.title;
+
+      const postBody = document.createElement('p');
+      postBody.textContent = item.body;
+
+      li.appendChild(postTitle);
+      li.appendChild(postBody);
+      ul.appendChild(li);
+      return ul;
+    });
   } catch (error) {
     console.log(error.message);
   }
 }
 
-loadPosts.addEventListener('click', getPosts);
+loadPostBtn.addEventListener('click', showPosts);
 
-// getPosts(3);
+// getPosts(userId);
 // showPosts(5);

@@ -1,0 +1,12 @@
+h1 {
+  color: blue;
+}
+
+ul {
+  list-style-type: none;
+}
+
+.list-item {
+  /* font-size: 2rem; */
+  color: green;
+}
