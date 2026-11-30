@@ -1,13 +1,24 @@
 // Week 9 Part A - Complete API Project
 
+// Required behavior:
+// 1. Provide a number input and a button labelled Load posts.
+// 2. For an empty input, display “Enter a user ID” without making a request.
+// 3. While fetching, display “Loading posts...”.
+// 4. Fetch the posts and select those whose userId matches the entered number.
+// 5. Display each matching post’s title and body on the page.
+// 6. If there are no matches, display “No posts found”.
+// 7. If the request fails, display a readable error on the page.
+// 8. Each search must replace the previous results and messages.
+// Keep obtaining and filtering the data in a separate function from the code that displays it. Keep the styling simple
+
 const loadPostBtn = document.querySelector('#load-post-btn');
 const userInput = document.querySelector('#user-input');
-const heading = document.querySelector('#heading');
+const resultsContainer = document.querySelector('#results-container');
+const postResults = document.querySelector('#post-results');
+// const heading = document.querySelector('#heading');
 const loadButton = document.querySelector('#load-button');
-const ul = document.querySelector('#ul');
 
 async function getPosts(userId) {
-  // result.textContent = 'Loading posts...';
   const response = await fetch('https://jsonplaceholder.typicode.com/posts');
   if (!response.ok) {
     throw new Error(`Response failed: ${response.status}`);
@@ -26,35 +37,51 @@ async function getPosts(userId) {
       body: item.body,
     };
   });
-  // console.log(userId);
-  // console.log(matchingPosts);
   return matchingPosts;
 }
 
-async function showPosts() {
+async function showPosts(event) {
+  event.preventDefault();
+  const inputString = userInput.value.trim();
+  if (inputString === '') {
+    resultsContainer.textContent = 'Please enter a search term.';
+    return resultsContainer;
+  }
+  const userId = Number(inputString);
+
+  if (isNaN(userId)) {
+    resultsContainer.textContent =
+      'Invalid input: Please enter a valid number.';
+    return;
+  }
+  resultsContainer.textContent = 'Loading posts...';
   try {
-    const userId = Number(userInput.value);
     const matchingPosts = await getPosts(userId);
     userInput.value = '';
-    heading.textContent = 'Requested Post Results';
+
     // Map through posts and return only Title and body
     const postsItems = matchingPosts.map((post) => {
-      return { id: post.id, title: post.title, body: post.body };
+      return { title: post.title, body: post.body };
     });
 
-    // Map through each post object, create list and append both title and paragraph (body) to it.
-    // Append list to ul and return to html for display
+    // Map through each post object, create list and append both title
+    // and paragraph (body) to it.
+    const ul = document.createElement('ul');
+    ul.classList.add('list-item');
+
     postsItems.map((item) => {
       const li = document.createElement('li');
-      li.classList.add('list-item');
       const postTitle = document.createElement('h3');
       postTitle.textContent = item.title;
       const postBody = document.createElement('p');
       postBody.textContent = item.body;
+
       li.appendChild(postTitle);
       li.appendChild(postBody);
       ul.appendChild(li);
-      return ul;
+      resultsContainer.innerHTML = '';
+      resultsContainer.appendChild(ul);
+      return resultsContainer;
     });
   } catch (error) {
     console.log(error.message);
