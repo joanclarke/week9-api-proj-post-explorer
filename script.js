@@ -69,17 +69,20 @@ async function showPosts(event) {
     const ul = document.createElement('ul');
     ul.classList.add('list-item');
 
+    const heading = document.createElement('h2');
+    heading.textContent = `Requested Results for UserId ${userId}:`;
+
     postsItems.map((item) => {
       const li = document.createElement('li');
       const postTitle = document.createElement('h3');
       postTitle.textContent = item.title;
       const postBody = document.createElement('p');
       postBody.textContent = item.body;
-
       li.appendChild(postTitle);
       li.appendChild(postBody);
       ul.appendChild(li);
       resultsContainer.innerHTML = '';
+      resultsContainer.appendChild(heading);
       resultsContainer.appendChild(ul);
       return resultsContainer;
     });
