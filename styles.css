@@ -1,15 +1,67 @@
+button.load-post-btn {
+  display: inline-block;
+  padding: 12px 50px;
+  background-color: red;
+
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+button.load-post-btn {
+  background-color: #1d4ed8;
+}
+
 h1 {
-  color: blue;
+  color: mistyrose;
+}
+
+h2 {
+  font-weight: 300;
 }
 
 .response-message {
-  color: red;
+  color: darkred;
 }
 
-ul.list-item {
-  list-style-type: none;
-  padding: 0;
-  margin: 0;
-  font-size: 1rem;
-  color: blue;
+/* .error-message {
+  color: red;
+} */
+
+.heading {
+  text-transform: capitalize;
+}
+
+ol.list-item {
+  /* list-style-type: none; */
+  /* padding: 0;
+  margin: 0; */
+  /* border: solid black 2px;
+  background: mistyrose; */
+  color: black;
+  padding: 10px 20px;
+  margin-left: 20px;
+}
+
+ol.list-item li {
+  padding-left: 10px;
+  padding-bottom: 10px;
+  /* border-bottom: solid black 2px; */
+}
+
+ol.list-item li .title {
+  font-size: 1.2rem;
+  text-transform: capitalize;
+  font-weight: bold;
+  color: black;
+}
+
+ol.list-item li .post-body {
+  /* font-size: 1.2rem; */
+  /* color: blueviolet; */
 }

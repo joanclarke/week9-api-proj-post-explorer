@@ -15,7 +15,7 @@ const loadPostBtn = document.querySelector('#load-post-btn');
 const userInput = document.querySelector('#user-input');
 const resultsContainer = document.querySelector('#results-container');
 const postResults = document.querySelector('#post-results');
-const loadButton = document.querySelector('#load-button');
+// const loadButton = document.querySelector('#load-button');
 
 async function getPosts(userId) {
   const response = await fetch('https://jsonplaceholder.typicode.com/posts');
@@ -56,23 +56,22 @@ async function showPosts(event) {
   // resultsContainer.innerHTML = '';
 
   const userId = Number(inputString);
-
+  userInput.value = '';
   if (isNaN(userId)) {
     resultsContainer.innerHTML = '';
+    // userInput.value = '';
     responseMessage.textContent =
       'Invalid input: Please enter a valid  user ID number.';
     resultsContainer.appendChild(responseMessage);
     return resultsContainer;
   }
-  resultsContainer.textContent = 'Loading posts...';
+  responseMessage.textContent = 'Loading posts...';
+  resultsContainer.appendChild(responseMessage);
+  // resultsContainer.textContent = 'Loading posts...';
 
   try {
     const matchingPosts = await getPosts(userId);
-    userInput.value = '';
-
-    // if (matchingPosts.length === 0) {
-    //   console.log('No posts found');
-    // }
+    // userInput.value = '';
 
     // Map through posts and return only Title and body
     const postsItems = matchingPosts.map((post) => {
@@ -81,6 +80,7 @@ async function showPosts(event) {
 
     if (postsItems.length === 0) {
       resultsContainer.innerHTML = '';
+      // responseMessage.classList.add('error-message');
       responseMessage.textContent = 'No posts found';
       resultsContainer.appendChild(responseMessage);
       // resultsContainer.textContent = 'No posts found';
@@ -88,25 +88,29 @@ async function showPosts(event) {
     }
     // Map through each post object, create list and append both title
     // and paragraph (body) to it.
-    const ul = document.createElement('ul');
-    ul.classList.add('list-item');
+    const ol = document.createElement('ol');
+    ol.classList.add('list-item');
 
     const heading = document.createElement('h2');
-    heading.textContent = `Requested Results for UserId ${userId}`;
+    heading.classList.add('heading');
+    heading.textContent = `Requested Results for UserId ${userId}:`;
 
     postsItems.map((item) => {
       resultsContainer.innerHTML = '';
       const li = document.createElement('li');
-      const postTitle = document.createElement('h3');
+      const postTitle = document.createElement('p');
+      postTitle.classList.add('title');
       postTitle.textContent = item.title;
       const postBody = document.createElement('p');
+      postBody.classList.add('post-body');
       postBody.textContent = item.body;
+
       li.appendChild(postTitle);
       li.appendChild(postBody);
-      ul.appendChild(li);
+      ol.appendChild(li);
 
       resultsContainer.appendChild(heading);
-      resultsContainer.appendChild(ul);
+      resultsContainer.appendChild(ol);
       return resultsContainer;
     });
   } catch (error) {
