@@ -2,6 +2,10 @@ h1 {
   color: blue;
 }
 
+.response-message {
+  color: red;
+}
+
 ul.list-item {
   list-style-type: none;
   padding: 0;

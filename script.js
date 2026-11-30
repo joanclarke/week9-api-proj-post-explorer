@@ -42,16 +42,26 @@ async function getPosts(userId) {
 async function showPosts(event) {
   event.preventDefault();
   const inputString = userInput.value.trim();
+  const responseMessage = document.createElement('p');
+  responseMessage.classList.add('response-message');
+  responseMessage.textContent = '';
+
   if (inputString === '') {
-    responseMessage.appendChild(responseMessage);
-    resultsContainer.textContent = 'Enter a user ID';
+    resultsContainer.innerHTML = '';
+    responseMessage.textContent = 'Enter a user ID';
+    resultsContainer.appendChild(responseMessage);
+    // resultsContainer.textContent = 'Enter a user ID';
     return resultsContainer;
   }
+  // resultsContainer.innerHTML = '';
+
   const userId = Number(inputString);
 
   if (isNaN(userId)) {
-    resultsContainer.textContent =
+    resultsContainer.innerHTML = '';
+    responseMessage.textContent =
       'Invalid input: Please enter a valid  user ID number.';
+    resultsContainer.appendChild(responseMessage);
     return resultsContainer;
   }
   resultsContainer.textContent = 'Loading posts...';
@@ -70,8 +80,10 @@ async function showPosts(event) {
     });
 
     if (postsItems.length === 0) {
-      // console.log('No posts found');
-      resultsContainer.textContent = 'No posts found';
+      resultsContainer.innerHTML = '';
+      responseMessage.textContent = 'No posts found';
+      resultsContainer.appendChild(responseMessage);
+      // resultsContainer.textContent = 'No posts found';
       return resultsContainer;
     }
     // Map through each post object, create list and append both title
@@ -80,9 +92,10 @@ async function showPosts(event) {
     ul.classList.add('list-item');
 
     const heading = document.createElement('h2');
-    heading.textContent = `Requested Results for UserId ${userId}:`;
+    heading.textContent = `Requested Results for UserId ${userId}`;
 
     postsItems.map((item) => {
+      resultsContainer.innerHTML = '';
       const li = document.createElement('li');
       const postTitle = document.createElement('h3');
       postTitle.textContent = item.title;
@@ -91,7 +104,7 @@ async function showPosts(event) {
       li.appendChild(postTitle);
       li.appendChild(postBody);
       ul.appendChild(li);
-      resultsContainer.innerHTML = '';
+
       resultsContainer.appendChild(heading);
       resultsContainer.appendChild(ul);
       return resultsContainer;
