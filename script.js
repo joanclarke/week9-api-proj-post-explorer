@@ -15,7 +15,6 @@ const loadPostBtn = document.querySelector('#load-post-btn');
 const userInput = document.querySelector('#user-input');
 const resultsContainer = document.querySelector('#results-container');
 const postResults = document.querySelector('#post-results');
-// const heading = document.querySelector('#heading');
 const loadButton = document.querySelector('#load-button');
 
 async function getPosts(userId) {
@@ -44,26 +43,37 @@ async function showPosts(event) {
   event.preventDefault();
   const inputString = userInput.value.trim();
   if (inputString === '') {
-    resultsContainer.textContent = 'Please enter a search term.';
+    responseMessage.appendChild(responseMessage);
+    resultsContainer.textContent = 'Enter a user ID';
     return resultsContainer;
   }
   const userId = Number(inputString);
 
   if (isNaN(userId)) {
     resultsContainer.textContent =
-      'Invalid input: Please enter a valid number.';
-    return;
+      'Invalid input: Please enter a valid  user ID number.';
+    return resultsContainer;
   }
   resultsContainer.textContent = 'Loading posts...';
+
   try {
     const matchingPosts = await getPosts(userId);
     userInput.value = '';
+
+    // if (matchingPosts.length === 0) {
+    //   console.log('No posts found');
+    // }
 
     // Map through posts and return only Title and body
     const postsItems = matchingPosts.map((post) => {
       return { title: post.title, body: post.body };
     });
 
+    if (postsItems.length === 0) {
+      // console.log('No posts found');
+      resultsContainer.textContent = 'No posts found';
+      return resultsContainer;
+    }
     // Map through each post object, create list and append both title
     // and paragraph (body) to it.
     const ul = document.createElement('ul');
