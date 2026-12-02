@@ -1,92 +1,65 @@
 h1 {
-  color: darkblue;
+  color: rgb(0, 0, 139); /*dark blue */
 }
 
 button#load-post-btn {
   display: inline-block;
   padding: 12px 20px;
-
-  color: #ffffff;
-  background-color: #2563eb;
+  color: rgb(255, 255, 255);
+  background-color: rgb(37, 99, 235);
   border: none;
   border-radius: 8px;
 }
+
 button#load-post-btn:hover {
-  background-color: #1d4ed8;
+  background-color: rgb(29, 78, 216);
 }
 
 input#user-input {
   width: 100%;
   max-width: 150px;
+  margin: 10px;
   padding: 10px 14px;
   box-sizing: border-box;
 }
 
-h2 {
-  font-weight: 300;
-}
-
-/* .response-message {
-  color: darkred;
-} */
-
 .response-message {
   padding: 10px;
   font-weight: bold;
-  /* color: darkred; */
+  color: rgb(139, 0, 0); /*dark red */
 }
 
-.response-message[data-status='error'] {
-  color: darkred;
-}
-.response-message[data-status='invalid'] {
-  color: purple;
-}
 .response-message[data-status='loading'] {
-  color: green;
+  color: rgb(0, 128, 0);
 }
 
-.response-message[data-status='missing'] {
-  color: blue;
-}
-/* .error-message {
-  color: red;
-} */
-
-.heading {
-  text-transform: capitalize;
+#results-container {
+  padding: 10px;
 }
 
-/* .response-message.loading {
-  color: darkgreen;
-  color: orange;
-} */
+#results-container h2 {
+  font-weight: 600;
+}
 
 ol.list-item {
-  /* list-style-type: none; */
-  /* padding: 0;
-  margin: 0; */
-  /* border: solid black 2px;
-  background: mistyrose; */
   color: black;
-  padding: 10px 20px;
+  padding: 0 20px;
   margin-left: 20px;
 }
 
 ol.list-item li {
-  padding-left: 10px;
-  padding-bottom: 10px;
-  /* border-bottom: solid black 2px; */
+  padding: 5px 0;
 }
 
-ol.list-item li .title {
+ol.list-item li p.title {
   font-size: 1.2rem;
   text-transform: capitalize;
   font-weight: bold;
-  color: black;
+  padding-bottom: 2px;
+  margin: 0;
 }
 
-/* ol.list-item li .post-body { */
-/* font-size: 1.2rem; */
-/* color: blueviolet; */
-/* } */
+ol.list-item li p.post-body {
+  padding-bottom: 8px;
+  margin: 0;
+}

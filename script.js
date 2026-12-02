@@ -13,6 +13,7 @@
 
 const loadPostBtn = document.querySelector('#load-post-btn');
 const userInput = document.querySelector('#user-input');
+const error = document.querySelector('#error');
 const resultsContainer = document.querySelector('#results-container');
 const postResults = document.querySelector('#post-results');
 // const loadButton = document.querySelector('#load-button');
@@ -49,10 +50,11 @@ async function showPosts(event) {
   // let isLoading = true;
 
   if (inputString === '') {
+    error.innerHTML = '';
     resultsContainer.innerHTML = '';
-    resultsContainer.appendChild(responseMessage);
+    error.appendChild(responseMessage);
     responseMessage.textContent = 'Enter a user ID';
-    responseMessage.dataset.status = 'error';
+    // responseMessage.dataset.status = 'error';
 
     // resultsContainer.textContent = 'Enter a user ID';
     return resultsContainer;
@@ -62,11 +64,12 @@ async function showPosts(event) {
   const userId = Number(inputString);
   userInput.value = '';
   if (isNaN(userId)) {
+    error.innerHTML = '';
     resultsContainer.innerHTML = '';
-    resultsContainer.appendChild(responseMessage);
+    error.appendChild(responseMessage);
     responseMessage.textContent =
       'Invalid: Please enter a valid user ID number.';
-    responseMessage.dataset.status = 'invalid';
+    // responseMessage.dataset.status = 'invalid';
     return resultsContainer;
   }
 
@@ -75,8 +78,9 @@ async function showPosts(event) {
   // responseMessage.classList.add('loading');
 
   // resultsContainer.appendChild(loading);
-
-  resultsContainer.appendChild(responseMessage);
+  error.innerHTML = '';
+  resultsContainer.innerHTML = '';
+  error.appendChild(responseMessage);
   responseMessage.textContent = 'Loading posts...';
   responseMessage.dataset.status = 'loading';
 
@@ -99,12 +103,11 @@ async function showPosts(event) {
     });
 
     if (postsItems.length === 0) {
+      error.innerHTML = '';
       resultsContainer.innerHTML = '';
-      // responseMessage.classList.add('error-message');
-      resultsContainer.appendChild(responseMessage);
+      error.appendChild(responseMessage);
       responseMessage.textContent = 'No posts found';
-      responseMessage.dataset.status = 'missing';
-      // resultsContainer.textContent = 'No posts found';
+      delete responseMessage.dataset.status;
       return resultsContainer;
     }
     // Map through each post object, create list and append both title
@@ -114,9 +117,10 @@ async function showPosts(event) {
 
     const heading = document.createElement('h2');
     heading.classList.add('heading');
-    heading.textContent = `Requested Results for UserId ${userId}:`;
+    heading.textContent = `Results for UserId ${userId}:`;
 
     postsItems.map((item) => {
+      error.innerHTML = '';
       resultsContainer.innerHTML = '';
       const li = document.createElement('li');
       const postTitle = document.createElement('p');
