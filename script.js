@@ -19,6 +19,7 @@ const postResults = document.querySelector('#post-results');
 
 async function getPosts(userId) {
   const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+  // const response = await fetch('httolder.typicode.com/posts');
   if (!response.ok) {
     throw new Error(`Response failed: ${response.status}`);
   }
@@ -46,6 +47,8 @@ async function showPosts(event) {
   responseMessage.classList.add('response-message');
   responseMessage.textContent = '';
 
+  let isLoading = true;
+
   if (inputString === '') {
     resultsContainer.innerHTML = '';
     responseMessage.textContent = 'Enter a user ID';
@@ -65,15 +68,25 @@ async function showPosts(event) {
     resultsContainer.appendChild(responseMessage);
     return resultsContainer;
   }
-  responseMessage.textContent = 'Loading posts...';
-  resultsContainer.appendChild(responseMessage);
+
+  // responseMessage.textContent = 'Loading posts...';
+  // responseMessage.classList.add('loading');
+  // resultsContainer.appendChild(responseMessage);
+
+  if (isLoading === true) {
+    responseMessage.textContent = 'Loading posts...';
+    responseMessage.classList.add('loading');
+    resultsContainer.appendChild(responseMessage);
+  }
+
   // resultsContainer.textContent = 'Loading posts...';
 
   try {
     const matchingPosts = await getPosts(userId);
+    isLoading === true;
     // userInput.value = '';
-
     // Map through posts and return only Title and body
+
     const postsItems = matchingPosts.map((post) => {
       return { title: post.title, body: post.body };
     });
@@ -81,6 +94,7 @@ async function showPosts(event) {
     if (postsItems.length === 0) {
       resultsContainer.innerHTML = '';
       // responseMessage.classList.add('error-message');
+      isLoading === false;
       responseMessage.textContent = 'No posts found';
       resultsContainer.appendChild(responseMessage);
       // resultsContainer.textContent = 'No posts found';
@@ -114,7 +128,14 @@ async function showPosts(event) {
       return resultsContainer;
     });
   } catch (error) {
-    console.log(error.message);
+    // console.log(error.message);
+    resultsContainer.innerHTML = '';
+
+    responseMessage.textContent = error.message;
+    resultsContainer.appendChild(responseMessage);
+    // resultsContainer.textContent = 'No posts found';
+    return resultsContainer;
+    // return `${error.message}`;
   }
 }
 

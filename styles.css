@@ -1,24 +1,25 @@
-button.load-post-btn {
+h1 {
+  color: darkblue;
+}
+
+button#load-post-btn {
   display: inline-block;
-  padding: 12px 50px;
-  background-color: red;
+  padding: 12px 20px;
 
   color: #ffffff;
   background-color: #2563eb;
   border: none;
   border-radius: 8px;
-
-  transition:
-    background-color 0.2s ease,
-    transform 0.1s ease;
 }
-
-button.load-post-btn {
+button#load-post-btn:hover {
   background-color: #1d4ed8;
 }
 
-h1 {
-  color: mistyrose;
+input#user-input {
+  width: 100%;
+  max-width: 150px;
+  padding: 10px 14px;
+  box-sizing: border-box;
 }
 
 h2 {
@@ -35,6 +36,11 @@ h2 {
 
 .heading {
   text-transform: capitalize;
+}
+
+.response-message.loading {
+  color: darkgreen;
+  color: orange;
 }
 
 ol.list-item {
