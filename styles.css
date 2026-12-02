@@ -26,10 +26,29 @@ h2 {
   font-weight: 300;
 }
 
-.response-message {
+/* .response-message {
   color: darkred;
+} */
+
+.response-message {
+  padding: 10px;
+  font-weight: bold;
+  /* color: darkred; */
 }
 
+.response-message[data-status='error'] {
+  color: darkred;
+}
+.response-message[data-status='invalid'] {
+  color: purple;
+}
+.response-message[data-status='loading'] {
+  color: green;
+}
+
+.response-message[data-status='missing'] {
+  color: blue;
+}
 /* .error-message {
   color: red;
 } */
@@ -38,10 +57,10 @@ h2 {
   text-transform: capitalize;
 }
 
-.response-message.loading {
+/* .response-message.loading {
   color: darkgreen;
   color: orange;
-}
+} */
 
 ol.list-item {
   /* list-style-type: none; */
@@ -67,7 +86,7 @@ ol.list-item li .title {
   color: black;
 }
 
-ol.list-item li .post-body {
-  /* font-size: 1.2rem; */
-  /* color: blueviolet; */
-}
+/* ol.list-item li .post-body { */
+/* font-size: 1.2rem; */
+/* color: blueviolet; */
+/* } */

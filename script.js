@@ -44,15 +44,16 @@ async function showPosts(event) {
   event.preventDefault();
   const inputString = userInput.value.trim();
   const responseMessage = document.createElement('p');
-  responseMessage.classList.add('response-message');
   responseMessage.textContent = '';
-
-  let isLoading = true;
+  responseMessage.classList.add('response-message');
+  // let isLoading = true;
 
   if (inputString === '') {
     resultsContainer.innerHTML = '';
-    responseMessage.textContent = 'Enter a user ID';
     resultsContainer.appendChild(responseMessage);
+    responseMessage.textContent = 'Enter a user ID';
+    responseMessage.dataset.status = 'error';
+
     // resultsContainer.textContent = 'Enter a user ID';
     return resultsContainer;
   }
@@ -62,28 +63,34 @@ async function showPosts(event) {
   userInput.value = '';
   if (isNaN(userId)) {
     resultsContainer.innerHTML = '';
-    // userInput.value = '';
-    responseMessage.textContent =
-      'Invalid input: Please enter a valid  user ID number.';
     resultsContainer.appendChild(responseMessage);
+    responseMessage.textContent =
+      'Invalid: Please enter a valid user ID number.';
+    responseMessage.dataset.status = 'invalid';
     return resultsContainer;
   }
 
+  // resultsContainer.appendChild(responseMessage);
   // responseMessage.textContent = 'Loading posts...';
   // responseMessage.classList.add('loading');
-  // resultsContainer.appendChild(responseMessage);
 
-  if (isLoading === true) {
-    responseMessage.textContent = 'Loading posts...';
-    responseMessage.classList.add('loading');
-    resultsContainer.appendChild(responseMessage);
-  }
+  // resultsContainer.appendChild(loading);
+
+  resultsContainer.appendChild(responseMessage);
+  responseMessage.textContent = 'Loading posts...';
+  responseMessage.dataset.status = 'loading';
+
+  // if (isLoading === true) {
+  //   responseMessage.textContent = 'Loading posts...';
+  //   responseMessage.classList.add('loading');
+  //   resultsContainer.appendChild(responseMessage);
+  // }
 
   // resultsContainer.textContent = 'Loading posts...';
 
   try {
     const matchingPosts = await getPosts(userId);
-    isLoading === true;
+
     // userInput.value = '';
     // Map through posts and return only Title and body
 
@@ -94,9 +101,9 @@ async function showPosts(event) {
     if (postsItems.length === 0) {
       resultsContainer.innerHTML = '';
       // responseMessage.classList.add('error-message');
-      isLoading === false;
-      responseMessage.textContent = 'No posts found';
       resultsContainer.appendChild(responseMessage);
+      responseMessage.textContent = 'No posts found';
+      responseMessage.dataset.status = 'missing';
       // resultsContainer.textContent = 'No posts found';
       return resultsContainer;
     }
