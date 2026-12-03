@@ -26,11 +26,28 @@ input#user-input {
 .response-message {
   padding: 10px;
   font-weight: bold;
-  color: rgb(139, 0, 0); /*dark red */
+  /* color: #8b0000; dark red */
+  /* color: rgb(217, 119, 6); amber/deep orange */
+}
+
+.response-message[data-status='invalid-request'] {
+  color: rgb(217, 119, 6); /* amber/deep orange */
 }
 
 .response-message[data-status='loading'] {
-  color: rgb(0, 128, 0);
+  color: rgb(107, 114, 128); /*slate gray */
+}
+
+.response-message[data-status='not-found'] {
+  color: rgb(107, 114, 128); /*slate gray */
+}
+
+.response-message[data-status='no-internet'] {
+  color: rgb(217, 119, 6); /* amber/deep orange */
+}
+
+.response-message[data-status='response-fail'] {
+  color: rgb(220, 38, 38); /*deep red*/
 }
 
 #results-container {
