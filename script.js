@@ -18,8 +18,8 @@ const resultsContainer = document.querySelector('#results-container');
 const postResults = document.querySelector('#post-results');
 
 async function getPosts(userId) {
-  // const response = await fetch('https://jsonplaceholder.typicode.com/posts');
-  const response = await fetch('httolder.typicode.com/posts');
+  const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+  // const response = await fetch('httolder.typicode.com/posts');
   if (!response.ok) {
     throw new Error(`Response failed: ${response.status}`);
   }
@@ -53,7 +53,6 @@ async function showPosts(event) {
     errorMessage.appendChild(responseMessage);
     responseMessage.textContent = 'Enter a user ID';
     responseMessage.dataset.status = 'invalid-request';
-    // return resultsContainer;
     return errorMessage;
   }
 
@@ -68,27 +67,29 @@ async function showPosts(event) {
     responseMessage.dataset.status = 'invalid-request';
     return errorMessage;
   }
+
+  // Display message when message is loading
   errorMessage.innerHTML = '';
   resultsContainer.innerHTML = '';
   errorMessage.appendChild(responseMessage);
   responseMessage.textContent = 'Loading posts...';
   responseMessage.dataset.status = 'loading';
-  // return responseMessage;
+
+  // Use try catch to recieve and display only Title and body
+  // or error message if there is an isSecureContext.
   try {
     const matchingPosts = await getPosts(userId);
-
     const postsItems = matchingPosts.map((post) => {
       return { title: post.title, body: post.body };
     });
-
+    // Send message if no post is found
     if (postsItems.length === 0) {
       errorMessage.innerHTML = '';
       resultsContainer.innerHTML = '';
       errorMessage.appendChild(responseMessage);
       responseMessage.textContent = 'No posts found';
       responseMessage.dataset.status = 'not-found';
-      // delete responseMessage.dataset.status;
-      // return resultsContainer;
+      return errorMessage;
     }
     // Map through each post object, create list and append both title
     // and paragraph (body) to it.
@@ -98,7 +99,7 @@ async function showPosts(event) {
     const heading = document.createElement('h2');
     heading.classList.add('heading');
     heading.textContent = `Results for UserId ${userId}:`;
-
+    // create ordered list and append, append it to results container and return it.
     postsItems.map((item) => {
       errorMessage.innerHTML = '';
       resultsContainer.innerHTML = '';
@@ -119,19 +120,25 @@ async function showPosts(event) {
       return resultsContainer;
     });
   } catch (error) {
-    errorMessage.innerHTML = '';
-    // delete responseMessage.dataset.status;
-    // resultsContainer.innerHTML = '';
+    // Show message if there is no internet RTCPeerConnection.
+    if (!navigator.onLine) {
+      responseMessage.textContent = 'No internet connection';
+      errorMessage.appendChild(responseMessage);
+      responseMessage.dataset.status = 'no-internet';
+      return errorMessage;
+    } else {
+      errorMessage.innerHTML = '';
 
-    responseMessage.textContent = error.message;
-    errorMessage.appendChild(responseMessage);
-    responseMessage.dataset.status = 'response-fail';
-    // delete responseMessage.dataset.status;
-    // return resultsContainer;
-    return errorMessage;
+      responseMessage.textContent = error.message;
+      errorMessage.appendChild(responseMessage);
+      responseMessage.dataset.status = 'response-fail';
+      return errorMessage;
+    }
   }
 }
 
 loadPostBtn.addEventListener('click', showPosts);
 
 // Information for using dataset here: https://share.google/aimode/C44QxmSdHP9HxJIfW
+
+// https://share.google/aimode/YVEjFIpRZ2We6CBBe

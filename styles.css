@@ -43,7 +43,8 @@ input#user-input {
 }
 
 .response-message[data-status='no-internet'] {
-  color: rgb(217, 119, 6); /* amber/deep orange */
+  /* color: rgb(217, 119, 6);  */
+  color: blueviolet;
 }
 
 .response-message[data-status='response-fail'] {
