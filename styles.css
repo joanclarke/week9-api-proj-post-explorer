@@ -19,7 +19,7 @@ input#user-input {
   width: 100%;
   max-width: 150px;
   margin: 10px;
-  padding: 10px 14px;
+  padding: 5px 14px;
   box-sizing: border-box;
 }
 
@@ -43,8 +43,7 @@ input#user-input {
 }
 
 .response-message[data-status='no-internet'] {
-  /* color: rgb(217, 119, 6);  */
-  color: blueviolet;
+  color: rgb(217, 119, 6); /* amber/deep orange */
 }
 
 .response-message[data-status='response-fail'] {

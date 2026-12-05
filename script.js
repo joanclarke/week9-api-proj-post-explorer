@@ -15,7 +15,6 @@ const loadPostBtn = document.querySelector('#load-post-btn');
 const userInput = document.querySelector('#user-input');
 const errorMessage = document.querySelector('#error');
 const resultsContainer = document.querySelector('#results-container');
-const postResults = document.querySelector('#post-results');
 
 async function getPosts(userId) {
   const response = await fetch('https://jsonplaceholder.typicode.com/posts');
@@ -46,7 +45,7 @@ async function showPosts(event) {
   const responseMessage = document.createElement('p');
   responseMessage.textContent = '';
   responseMessage.classList.add('response-message');
-
+  // Display message when the load post btn is clicked and input field is empty
   if (inputString === '') {
     errorMessage.innerHTML = '';
     resultsContainer.innerHTML = '';
@@ -58,6 +57,15 @@ async function showPosts(event) {
 
   const userId = Number(inputString);
   userInput.value = '';
+
+  // Display message when result is loading
+  errorMessage.innerHTML = '';
+  resultsContainer.innerHTML = '';
+  errorMessage.appendChild(responseMessage);
+  responseMessage.textContent = 'Loading posts...';
+  responseMessage.dataset.status = 'loading';
+
+  // Display message when input is invalid
   if (isNaN(userId)) {
     errorMessage.innerHTML = '';
     resultsContainer.innerHTML = '';
@@ -68,18 +76,10 @@ async function showPosts(event) {
     return errorMessage;
   }
 
-  // Display message when result is loading
-  errorMessage.innerHTML = '';
-  resultsContainer.innerHTML = '';
-  errorMessage.appendChild(responseMessage);
-  responseMessage.textContent = 'Loading posts...';
-  responseMessage.dataset.status = 'loading';
-  // Create heading for resultsContainer.
-  const heading = document.createElement('h2');
+  const heading = document.createElement('h2'); // Create heading for resultsContainer.
   heading.classList.add('heading');
   heading.textContent = `Results for UserId ${userId}:`;
-  // create ordered list
-  const ol = document.createElement('ol');
+  const ol = document.createElement('ol'); // create ordered list
   ol.classList.add('list-item');
 
   // Use try catch to receive and display only Title and body
@@ -89,7 +89,7 @@ async function showPosts(event) {
     const postsItems = matchingPosts.map((post) => {
       return { title: post.title, body: post.body };
     });
-    // Send message if no post is found
+    // Display message when no post is found
     if (postsItems.length === 0) {
       errorMessage.innerHTML = '';
       resultsContainer.innerHTML = '';
@@ -100,37 +100,34 @@ async function showPosts(event) {
     }
     // For each post object, create a list item and append both title
     // and paragraph (body) to the list.
-
-    // create ordered list and append, append it to results container and return it.
     postsItems.forEach((item) => {
-      // resultsContainer.innerHTML = '';
-      const li = document.createElement('li');
       const postTitle = document.createElement('p');
       postTitle.classList.add('title');
       postTitle.textContent = item.title;
       const postBody = document.createElement('p');
       postBody.classList.add('post-body');
       postBody.textContent = item.body;
+
+      // create list items and append them to ol.
+      const li = document.createElement('li');
       li.appendChild(postTitle);
       li.appendChild(postBody);
       ol.appendChild(li);
     });
-    // Clear error message.
-    errorMessage.innerHTML = '';
-    // Append heading to CSSContainerRule.
-    resultsContainer.appendChild(heading);
-    // Append completed list to CSSContainerRule.
-    resultsContainer.appendChild(ol);
+    errorMessage.innerHTML = ''; // Clear error message.
+    resultsContainer.appendChild(heading); // Append heading to container.
+    resultsContainer.appendChild(ol); // Append completed list to Container.
   } catch (error) {
     // Show message if there is no internet connection.
     if (!navigator.onLine) {
+      errorMessage.innerHTML = '';
+      resultsContainer.innerHTML = '';
       responseMessage.textContent = 'No internet connection';
       errorMessage.appendChild(responseMessage);
       responseMessage.dataset.status = 'no-internet';
       return errorMessage;
     } else {
       errorMessage.innerHTML = '';
-
       responseMessage.textContent = error.message;
       errorMessage.appendChild(responseMessage);
       responseMessage.dataset.status = 'response-fail';
