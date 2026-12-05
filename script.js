@@ -68,14 +68,21 @@ async function showPosts(event) {
     return errorMessage;
   }
 
-  // Display message when message is loading
+  // Display message when result is loading
   errorMessage.innerHTML = '';
   resultsContainer.innerHTML = '';
   errorMessage.appendChild(responseMessage);
   responseMessage.textContent = 'Loading posts...';
   responseMessage.dataset.status = 'loading';
+  // Create heading for resultsContainer.
+  const heading = document.createElement('h2');
+  heading.classList.add('heading');
+  heading.textContent = `Results for UserId ${userId}:`;
+  // create ordered list
+  const ol = document.createElement('ol');
+  ol.classList.add('list-item');
 
-  // Use try catch to recieve and display only Title and body
+  // Use try catch to receive and display only Title and body
   // or error message if there is an isSecureContext.
   try {
     const matchingPosts = await getPosts(userId);
@@ -91,18 +98,12 @@ async function showPosts(event) {
       responseMessage.dataset.status = 'not-found';
       return errorMessage;
     }
-    // Map through each post object, create list and append both title
-    // and paragraph (body) to it.
-    const ol = document.createElement('ol');
-    ol.classList.add('list-item');
+    // For each post object, create a list item and append both title
+    // and paragraph (body) to the list.
 
-    const heading = document.createElement('h2');
-    heading.classList.add('heading');
-    heading.textContent = `Results for UserId ${userId}:`;
     // create ordered list and append, append it to results container and return it.
-    postsItems.map((item) => {
-      errorMessage.innerHTML = '';
-      resultsContainer.innerHTML = '';
+    postsItems.forEach((item) => {
+      // resultsContainer.innerHTML = '';
       const li = document.createElement('li');
       const postTitle = document.createElement('p');
       postTitle.classList.add('title');
@@ -110,17 +111,18 @@ async function showPosts(event) {
       const postBody = document.createElement('p');
       postBody.classList.add('post-body');
       postBody.textContent = item.body;
-
       li.appendChild(postTitle);
       li.appendChild(postBody);
       ol.appendChild(li);
-
-      resultsContainer.appendChild(heading);
-      resultsContainer.appendChild(ol);
-      return resultsContainer;
     });
+    // Clear error message.
+    errorMessage.innerHTML = '';
+    // Append heading to CSSContainerRule.
+    resultsContainer.appendChild(heading);
+    // Append completed list to CSSContainerRule.
+    resultsContainer.appendChild(ol);
   } catch (error) {
-    // Show message if there is no internet RTCPeerConnection.
+    // Show message if there is no internet connection.
     if (!navigator.onLine) {
       responseMessage.textContent = 'No internet connection';
       errorMessage.appendChild(responseMessage);
